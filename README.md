@@ -8,17 +8,18 @@ Instead of spamming thousands of clicks per second (which spikes CPU usage and h
 
 | Script | What it does |
 | --- | --- |
-| `bss_autohold.py` | Holds down M1 to continuously collect pollen and briefly refreshes M1 every 5 minutes to prevent Roblox's 20-minute idle disconnect. |
-| `bss_field_walk.py` | Holds down M1 while walking field patterns, with optional rhythm cooldown (to let Haste tokens fade) and optional wall/corner drift reset. Configured via `config.json`. |
+| `bss_app.py` | Lightweight GUI app (`tkinter`) that lets you choose between **Auto-Hold** and **Field Walk**, tweak settings, and save `config.json`. |
+| `bss_autohold.py` | CLI script that holds down M1 to continuously collect pollen and briefly refreshes M1 every 5 minutes to prevent Roblox's 20-minute idle disconnect. |
+| `bss_field_walk.py` | CLI script that holds down M1 while walking field patterns, with optional rhythm cooldown (to let Haste tokens fade) and optional wall/corner drift reset. Configured via `config.json`. |
 
 ## Option A: Using the `.exe` Release (No Python Needed)
 
 If you downloaded prebuilt `.exe` files from **GitHub Releases**:
 
-1. Put `bss_field_walk.exe` (and `config.json`, if you want to customize it) in the same folder.
-2. Double-click `bss_autohold.exe` or `bss_field_walk.exe`.
-   - If `config.json` is missing, `bss_field_walk.exe` automatically creates one with default settings in the same folder.
-3. Press **`F6`** in Roblox to toggle ON/OFF, **`Esc`** for emergency stop, or **`Ctrl+C`** / close the window to quit.
+1. Put `bss_app.exe` (or the standalone `bss_autohold.exe` / `bss_field_walk.exe`) in a folder.
+2. Double-click `bss_app.exe` (recommended) to pick between **Auto-Hold Only** and **Field Walk** from one window.
+   - If `config.json` is missing, it is automatically created with default settings in the same folder.
+3. Press **`F6`** in Roblox to toggle ON/OFF, **`Esc`** for emergency stop, or close the window to quit cleanly.
 
 > **Note:** Unsigned PyInstaller executables that use global keyboard/mouse hooks often trigger Windows SmartScreen or antivirus warnings. You can inspect the source code here or run directly from Python below.
 
@@ -44,7 +45,17 @@ If you downloaded prebuilt `.exe` files from **GitHub Releases**:
 
 ### Usage
 
-#### 1. Auto-Hold + Anti-AFK (`bss_autohold.py`)
+#### GUI App (`bss_app.py` — Recommended)
+
+Launches a small window where you can switch between **Auto-Hold Only** and **Field Walk**, adjust settings, and save `config.json`.
+
+```powershell
+python bss_app.py
+```
+
+#### CLI Scripts
+
+##### 1. Auto-Hold + Anti-AFK (`bss_autohold.py`)
 
 Best when you want to stand in one spot (for example, on top of your sprinkler) with zero risk of wandering off the field.
 
@@ -113,6 +124,7 @@ Compiling to `.exe` keeps runtime CPU usage near **0%** (it only adds a brief ~1
 
 ```powershell
 pip install pyinstaller
+pyinstaller --onefile --windowed bss_app.py
 pyinstaller --onefile bss_autohold.py
 pyinstaller --onefile bss_field_walk.py
 ```
