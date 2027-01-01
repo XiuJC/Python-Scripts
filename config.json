@@ -1,0 +1,16 @@
+{
+  "pattern": "balanced_square",
+  "hold_m1": true,
+  "step_time": 0.35,
+  "sweep_time": 1.0,
+  "lane_shift_time": 0.35,
+  "pause_between_steps": 0.0,
+  "anti_afk_seconds": 300,
+  "use_rhythm": true,
+  "normal_phase_seconds": 120,
+  "short_phase_seconds": 30,
+  "short_phase_scale": 0.45,
+  "anchor_corner": null,
+  "corner_anchor_time": 0.8,
+  "anchor_every_loops": 1
+}
