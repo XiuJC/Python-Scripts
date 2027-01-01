@@ -37,9 +37,9 @@ If you downloaded prebuilt `.exe` files from **GitHub Releases**:
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
-3. Install `pynput`:
+3. Install dependencies:
    ```powershell
-   pip install pynput
+   pip install -r requirements.txt
    ```
 
 ### Usage
